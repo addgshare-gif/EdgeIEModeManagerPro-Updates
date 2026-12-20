@@ -3,7 +3,7 @@
   "Version": "1.0.2.0",
   "ReleaseDate": "2026-12-20",
   "DownloadUrl": "https://github.com/addgshare-gif/EdgeIEModeManagerPro-Updates/releases/latest",
-  "PackageUrl": "https://github.com/addgshare-gif/EdgeIEModeManagerPro-Updates/releases/download/V_1.0.2.0/EdgeIEModeManagerPro_v1.0.2.0_Update.zip",
-  "SHA256": "52BFDE9505792B06073142C78771E4678997AB155EE93D627E609F07C50F69FC",
+  "PackageUrl": "https://github.com/addgshare-gif/EdgeIEModeManagerPro-Updates/releases/download/V_1.0.2.0/EdgeIEModeManagerPro_V_1.0.2.0_Update.zip",
+  "SHA256": "15128EC36CD9E5B5257700396C0A46389E5582D33A5221976E07720F7AD1C849",
   "ReleaseNotes": "Added Clear All sites button and improved restore stability."
 }
