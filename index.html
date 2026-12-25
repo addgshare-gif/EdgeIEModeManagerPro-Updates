@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edge IE Mode Manager — Enterprise Site List & Policy Utility | Gshare Tools</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; z-index: 40;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            height: 64px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+        .brand-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: var(--primary); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+        .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--primary); }
+        .btn {
+            display: inline-block; padding: 10px 20px; border-radius: 8px;
+            font-size: 14px; font-weight: 600; transition: all 0.2s; cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-dark { background: #0f172a; color: #fff; width: 100%; text-align: center; padding: 12px; }
+        .btn-dark:hover { background: #1e293b; }
+        .btn-outline {
+            background: #fff; color: var(--text-main); border: 1px solid #cbd5e1;
+            width: 100%; text-align: center; padding: 12px;
+        }
+        .btn-outline:hover { background: #f1f5f9; }
+
+                /* Hero */
+        .hero {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            padding: 80px 0 90px; text-align: center; border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block; padding: 4px 12px; border-radius: 999px;
+            background: #eff6ff; color: var(--primary); font-size: 12px; font-weight: 600;
+            border: 1px solid #dbeafe; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .hero p { max-width: 680px; margin: 0 auto 32px; font-size: 18px; color: var(--text-muted); }
+        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .hero-actions .btn { padding: 14px 28px; font-size: 15px; }
+        .hero-sub { margin-top: 20px; font-size: 13px; color: #64748b; }
+
+        /* Video Demo Section */
+        .video-section { padding: 64px 0 20px; }
+        .video-wrapper {
+            max-width: 860px; margin: 0 auto;
+            border-radius: 16px; overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15);
+            border: 1px solid var(--border);
+            background: #000;
+        }
+        .video-ratio {
+            position: relative; width: 100%; padding-bottom: 56.25%;
+            height: 0;
+        }
+        .video-ratio iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        /* Features */
+        .section { padding: 80px 0; }
+        .section-white { background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-title { text-align: center; max-width: 600px; margin: 0 auto 50px; }
+        .section-title h2 { font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+        .section-title p { color: var(--text-muted); font-size: 15px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+        .card {
+            background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .step-num {
+            width: 36px; height: 36px; border-radius: 8px; background: #eff6ff; color: var(--primary);
+            font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+        }
+        .card h3 { font-size: 18px; margin-bottom: 10px; }
+        .card p { font-size: 14px; color: var(--text-muted); }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+        /* Comparison Table (Exact Centered Alignment) */
+        .table-wrap { max-width: 920px; margin: 0 auto; overflow-x: auto; }
+        table.compare-table {
+            width: 100%; border-collapse: collapse; table-layout: fixed;
+        }
+        table.compare-table th, table.compare-table td {
+            padding: 18px 16px; border-bottom: 1px solid #e5e7eb; font-size: 15px;
+        }
+        table.compare-table th:first-child, table.compare-table td:first-child {
+            text-align: left; width: 40%; font-weight: 500; color: #1e293b;
+        }
+        table.compare-table th:first-child { font-weight: 700; color: #0f172a; }
+        table.compare-table th:not(:first-child), table.compare-table td:not(:first-child) {
+            text-align: center; width: 20%;
+        }
+        table.compare-table th:not(:first-child) { font-weight: 700; color: #0f172a; }
+        table.compare-table th.pro-col { color: var(--primary); }
+        table.compare-table tbody tr:hover { background-color: #f8fafc; }
+        .check { font-weight: 700; color: #0f172a; font-size: 16px; }
+        .check-pro { font-weight: 700; color: var(--primary); font-size: 16px; }
+        .dash { color: #94a3b8; }
+
+        /* Pricing */
+        .price-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+            display: flex; flex-direction: column; justify-content: space-between; position: relative;
+        }
+        .price-card.featured {
+            border: 2px solid var(--primary); box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.15);
+        }
+        .popular-tag {
+            position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+            background: var(--primary); color: #fff; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 999px;
+        }
+        .price-val { font-size: 38px; font-weight: 800; margin: 20px 0 4px; }
+        .price-val span { font-size: 14px; font-weight: 400; color: var(--text-muted); }
+        .price-list { list-style: none; margin: 24px 0 32px; font-size: 14px; color: var(--text-muted); }
+        .price-list li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px; }
+        .price-list li::before { content: "\2713"; color: var(--primary); font-weight: 700; }
+
+        /* FAQ */
+        .faq-wrap { max-width: 760px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid var(--border); padding: 20px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h3 { font-size: 16px; margin-bottom: 8px; }
+        .faq-item p { font-size: 14px; color: var(--text-muted); }
+
+        /* Footer */
+        footer { background: #0f172a; color: #94a3b8; padding: 40px 0; font-size: 13px; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+        .footer-links { display: flex; gap: 20px; align-items: center; }
+        .footer-links button {
+            background: none; border: none; color: #94a3b8; font-size: 13px; cursor: pointer;
+        }
+        .footer-links button:hover { color: #fff; }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; z-index: 50;
+            background: rgba(15, 23, 42, 0.6); align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #fff; border-radius: 14px; max-width: 620px; width: 100%;
+            max-height: 80vh; display: flex; flex-direction: column; overflow: hidden;
+        }
+        .modal-header {
+            padding: 16px 24px; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: #64748b; }
+        .modal-body { padding: 24px; overflow-y: auto; font-size: 13px; color: var(--text-muted); }
+        .modal-body p { margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="brand">
+                <div class="brand-icon">IE</div>
+                <span>Edge IE Mode Manager</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#compare">Compare Editions</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <a href="#pricing" class="btn btn-primary">Get License</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge">Windows 10 &amp; Windows 11 (64-bit) &bull; Version 1.0.2.0</div>
+            <h1>Manage Microsoft Edge IE Mode<br>Site Lists Without Manual XML Edits</h1>
+            <p>A standalone Windows administrative utility for IT pros and MSP technicians. Generate validated site lists, enforce system-wide Registry policies, trigger instant Edge reloads, and restore snapshots in one click.</p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn btn-primary">View Editions &amp; Pricing</a>
+                <a href="#compare" class="btn btn-outline" style="width: auto; padding: 14px 28px;">Compare Features</a>
+            </div>
+            <div class="hero-sub">Perpetual Technician License &bull; Unlimited Customer PCs &bull; 100% Local &amp; Telemetry-Free</div>
+        </div>
+    </section>
+    <!-- Video Demo Section -->
+    <section id="demo" class="video-section">
+        <div class="container">
+            <div class="section-title" style="margin-bottom: 32px;">
+                <h2>See It in Action</h2>
+                <p>Watch a quick walkthrough of configuring, applying, and restoring Edge IE Mode policies.</p>
+            </div>
+            <div class="video-wrapper">
+                <div class="video-ratio">
+                    <iframe 
+                        src="https://www.youtube-nocookie.com/embed/BBRB-9PtAJU?rel=0" 
+                        title="Edge IE Mode Manager Walkthrough"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Built for Fast, Safe IT Administration</h2>
+                <p>Eliminate syntax errors in Enterprise Site List XMLs and prevent accidental policy lockouts.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="step-num">1</div>
+                    <h3>Schema-Validated XML</h3>
+                    <p>Configure IE5&ndash;IE11, Enterprise modes, and Open-In targets visually. Automatically builds compliant <code>sites.xml</code> files validated against Microsoft rules.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">2</div>
+                    <h3>Atomic Backup &amp; Full Restore</h3>
+                    <p>Every Apply or Clear operation captures a timestamped snapshot of <code>HKLM\SOFTWARE\Policies\Microsoft\Edge</code>, XML, and site data for instant rollback.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">3</div>
+                    <h3>Instant Edge Force Update</h3>
+                    <p>Automatically triggers <code>edge://compat/enterprise</code> policy refresh right after deployment so legacy web apps load immediately without rebooting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section id="compare" class="section section-white">
+        <div class="container">
+            <div class="section-title">
+                <h2>Edition Comparison</h2>
+                <p>Select the edition tailored to your single-site or multi-client IT workflow.</p>
+            </div>
+            <div class="table-wrap">
+                                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Standard</th>
+                            <th class="pro-col">Professional</th>
+                            <th>Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Website Limit</td>
+                            <td style="font-weight: 600; color: #334155;">Up to 10 Sites</td>
+                            <td style="font-weight: 700; color: var(--primary);">Unlimited</td>
+                            <td style="font-weight: 700; color: #0f172a;">Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td>Local XML Generation &amp; Validation</td>
+                            <td class="check">&#10003;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Registry Policy Apply &amp; Clear</td>
+                            <td class="check">&#10003;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Backup / Full System Restore</td>
+                            <td class="check">&#10003;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Registry Backup</td>
+                            <td class="check">&#10003;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>CSV &amp; XML Import / Export</td>
+                            <td class="check">&#10003;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Multiple XML Profiles</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="check-pro">&#10003;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>HTTPS Site List</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Centralized Management</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                        <tr>
+                            <td>Enterprise Audit</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="dash">&mdash;</td>
+                            <td class="check">&#10003;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple, One-Time Technician Licensing</h2>
+                <p>Pay once. No recurring subscriptions. Use on unlimited customer computers.</p>
+            </div>
+            <div class="grid-3">
+                <!-- Standard -->
+                <div class="price-card">
+                    <div>
+                        <h3>Standard</h3>
+                        <p style="font-size: 13px; color: #64748b; margin-top: 4px;">For single-site admins &amp; essential IE Mode setups</p>
+                        <div class="price-val">$19 <span>USD / one-time</span></div>
+                        <ul class="price-list">
+                            <li>Local XML generation &amp; validation</li>
+                            <li>One-click Registry Apply &amp; Clear</li>
+                            <li>Automatic Registry &amp; XML backups</li>
+                            <li>Full point-in-time system Restore</li>
+                            <li>Perpetual Technician License</li>
+                        </ul>
+                    </div>
+                    <a href="https://YOUR-STORE-LINK-STANDARD" target="_blank" rel="noopener" class="btn btn-dark">Buy Standard ($19)</a>
+                </div>
+
+                <!-- Professional -->
+                <div class="price-card featured">
+                    <div class="popular-tag">Most Popular</div>
+                    <div>
+                        <h3>Professional</h3>
+                        <p style="font-size: 13px; color: #64748b; margin-top: 4px;">For IT technicians, consultants &amp; MSPs</p>
+                        <div class="price-val">$39 <span>USD / one-time</span></div>
+                        <ul class="price-list">
+                            <li><span><strong>Everything in Standard</strong></span></li>
+                            <li>Bulk CSV Import &amp; Export workflows</li>
+                            <li>Multiple XML Site List Profiles</li>
+                            <li>Auto-recovery snapshot on profile switch</li>
+                            <li>Perpetual Technician License</li>
+                        </ul>
+                    </div>
+                    <a href="https://YOUR-STORE-LINK-PRO" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; text-align: center; padding: 12px;">Buy Professional ($39)</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="price-card">
+                    <div>
+                        <h3>Enterprise</h3>
+                        <p style="font-size: 13px; color: #64748b; margin-top: 4px;">For large organizations &amp; centralized IT teams</p>
+                        <div class="price-val">Custom <span>/ volume licensing</span></div>
+                        <ul class="price-list">
+                            <li><span><strong>Everything in Professional</strong></span></li>
+                            <li>HTTPS-hosted Site List support</li>
+                            <li>Centralized multi-endpoint deployment</li>
+                            <li>Enterprise compliance &amp; audit reporting</li>
+                            <li>Multi-technician organization seats</li>
+                        </ul>
+                    </div>
+                    <a href="mailto:gsharestudio@https://gmail.com" class="btn btn-outline">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section-white">
+        <div class="container faq-wrap">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-item">
+                <h3>How does the Technician License work?</h3>
+                <p>The license is assigned to one individual IT technician and allows you to use the software on unlimited customer computers during authorized support work.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does the software send our internal URLs to any server?</h3>
+                <p>No. All site lists, profiles, backups, and diagnostic logs remain strictly on the local Windows machine under <code>%LOCALAPPDATA%</code>. Network requests occur only when you manually click <em>Check for Updates</em>.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What happens if I need to revert changes on a client's PC?</h3>
+                <p>Every change creates an automatic backup snapshot. You can either click <em>Restore</em> to roll back to any previous state, or remove all sites and click <em>Apply</em> to cleanly remove all Edge IE Mode policy keys.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <strong style="color: #fff;">Gshare Tools</strong> &bull; Support: <a href="mailto:gsharestudio@gmail.com" style="color: #60a5fa; text-decoration: underline;">gsharestudio@gmail.com</a>
+            </div>
+            <div class="footer-links">
+                <button onclick="openModal('eulaModal')">Technician EULA</button>
+                <button onclick="openModal('privacyModal')">Privacy Policy</button>
+                <span>&copy; 2026 Gshare Tools. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EULA Modal -->
+    <div id="eulaModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <strong>End User License Agreement (Technician License)</strong>
+                <button class="modal-close" onclick="closeModal('eulaModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Publisher:</strong> Gshare Tools | <strong>Contact:</strong> gsharestudio@gmail.com</p>
+                <p><strong>1. License Grant:</strong> Gshare Tools grants the Licensed Technician a perpetual, non-exclusive, non-transferable license to install and use the Software to manage Microsoft Edge IE Mode site-list settings on unlimited Customer Computers with customer authorization.</p>
+                <p><strong>2. Restrictions:</strong> Sharing a single license across multiple technicians, reselling, redistributing, or reverse engineering the Software is prohibited.</p>
+                <p><strong>3. Disclaimer &amp; Liability:</strong> Provided "as is" without warranties. Aggregate liability is limited to the amount paid for the license in the preceding 12 months. Governed by the laws of Malaysia.</p>
+                <p style="color: #94a3b8;">Full EULA.txt is included inside the software installation directory.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <strong>Privacy Policy</strong>
+                <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>1. Local Storage:</strong> All website lists, profiles, backups, and logs are stored locally under <code>%LOCALAPPDATA%</code>.</p>
+                <p><strong>2. Network Activity:</strong> The application contains zero analytics or telemetry. Network connections occur only when the user clicks <em>Check for Updates</em> (connecting to GitHub over HTTPS to verify manifest and SHA-256 checksums).</p>
+                <p><strong>3. Contact:</strong> For privacy or support inquiries, email <a href="mailto:gsharestudio@gmail.com" style="color: #2563eb; text-decoration: underline;">gsharestudio@gmail.com</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    </script>
+</body>
+</html>
